@@ -57,7 +57,20 @@ Which will return:
 
 An example command may look something like this:
 
-```pysurfer_plot_parcellation_surface_values.py -u 1 -c hsv -t -98 -s pial --center `pwd` temp_testing.txt```
+```pysurfer_plot_parcellation_surface_values.py -u 50 -c hsv -t -98 -s pial --center degree_values.txt```
+
+The degree_values.txt file must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
+
+* The plots will use a maximum value of 50 (`-u 50`). All regions that have a higher value than 50 will be set to 50.
+* The values will be centered (`--center`) which means that 0 will be the center of the plot.
+  * If the absolute value of the upper limit is larger than the absolute value of the lower limit the limits will be `-upper` to `+upper`. Otherwise they will be `-lower` to `lower`.
+* The plots will be made on the pial surface (`-s pial`).
+* The colors of each region will be given using the hsv color bar (`-c hsv`)
+* Any values less than -98 will be masked out and appear grey on the plot (`-t -98`)
+and they will range from the lowest value that is in the degree_values.txt file (rounded to the lowest 0.05) to an upper limit of 50 (.
+
+the  
+This command will take the file temp_testing.txt (which must contain 308 values, one on each line)
 
 Document where the PNGs are saved.
 
