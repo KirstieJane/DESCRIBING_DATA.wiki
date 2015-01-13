@@ -11,7 +11,7 @@ Please note - if you try to google how to install either VTK or mayavi you will 
 
 ### Getting Kirstie's code
 
-Download the latest release from https://github.com/HappyPenguin/DESCRIBING_DATA/releases.
+Download the [latest release](https://github.com/HappyPenguin/DESCRIBING_DATA/releases) of the DESCRIBING_DATA repository.
 
 Unzip into a location of your choice and use the command `chmod +x */*.py` to ensure you can execute the commands.
 
@@ -32,7 +32,7 @@ You can find the help information by typing:
 
 Which will return:
 
-    usage: pysurfer_parcellation.py [-h] [--fsaverageid fsaverage_id]
+    usage: pysurfer_plot_500parcellation_surface_values.py [-h] [--fsaverageid fsaverage_id]
                                     [-sd subjects_dir] [-c cmap] [--center]
                                     [-t thresh] [-l lowerthr] [-u upperthr]
                                     [-s surface]
@@ -65,10 +65,17 @@ Which will return:
 
 An example command may look something like this:
 
-```pysurfer_plot_parcellation_surface_values.py -u 50 -c hsv -t -98 -s pial --center degree_values.txt```
+```pysurfer_plot_500parcellation_surface_values.py -u 50 -c hsv -t -98 -s pial --center degree_values.txt```
 
-The degree_values.txt file must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
+Let's step through the different options:
 
+**Positional arguments**
+* The only positional argument is the `roi_file`.
+  In the example above this is called `degree_values.txt`.
+  The roi_file must contain must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
+  Note that a **positional argument** means you must have this file name come last.
+
+* The first optional argument is `-h` or `--help`
 * The plots will use a maximum value of 50 (`-u 50`). All regions that have a higher value than 50 will be set to 50.
 * The values will be centered (`--center`) which means that 0 will be the center of the plot.
   * If the absolute value of the upper limit is larger than the absolute value of the lower limit the limits will be `-upper` to `+upper`. Otherwise they will be `-lower` to `lower`.
