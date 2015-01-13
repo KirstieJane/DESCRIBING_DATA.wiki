@@ -15,12 +15,20 @@ Download the latest release from https://github.com/HappyPenguin/DESCRIBING_DATA
 
 Unzip into a location of your choice and use the command `chmod +x */*.py` to ensure you can execute the commands.
 
+You can either enter the whole (or relative) path to the command when you're running the code, or add the folder to your .bashrc file by appending:
+
+    export PATH="<directory_containing_DESCRIBING_DATA_code>:$PATH"
+
+for example:
+
+    export PATH="/home/kw401/DRIVERS/:$PATH"
+
 ### Plotting parcellation values for the NSPN (area=500) parcellation
 
-This uses the ```pysurfer_plot_parcellation_surface_values.py``` command.
+This uses the ```pysurfer_plot_500parcellation_surface_values.py``` command.
 
 You can find the help information by typing:
-```pysurfer_plot_parcellation_surface_values.py --help```
+```pysurfer_plot_500parcellation_surface_values.py --help```
 
 Which will return:
 
