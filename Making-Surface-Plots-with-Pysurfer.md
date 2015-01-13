@@ -70,28 +70,72 @@ An example command may look something like this:
 Let's step through the different options:
 
 **Positional arguments**
+
+A *positional argument* means that the command will not run without it, and that it has to be at the end of the optional arguments in the correct order (if there are more than 1).
+
 * The only positional argument is the `roi_file`.
-    In the example above this is called `degree_values.txt`.
-    The roi_file must contain must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
-    Note that a **positional argument** means you must have this file name come last.
+
+    * In the example above this is called `degree_values.txt`.
+    * The roi_file must contain must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
+
+**Optional arguments**
 
 * The first optional argument is `-h` or `--help`
-* The plots will use a maximum value of 50 (`-u 50`). All regions that have a higher value than 50 will be set to 50.
-* The values will be centered (`--center`) which means that 0 will be the center of the plot.
-  * If the absolute value of the upper limit is larger than the absolute value of the lower limit the limits will be `-upper` to `+upper`. Otherwise they will be `-lower` to `lower`.
-* The plots will be made on the pial surface (`-s pial`).
-* The colors of each region will be given using the hsv color bar (`-c hsv`)
-* Any values less than -98 will be masked out and appear grey on the plot (`-t -98`)
-and they will range from the lowest value that is in the degree_values.txt file (rounded to the lowest 0.05) to an upper limit of 50 (.
+    * Run the command with this flag to see the help printed above
 
-the  
-This command will take the file temp_testing.txt (which must contain 308 values, one on each line)
+* The `--fsaverageid` argument sets the fsaverage id name.
+    * The default value is `fsaverageSubP`
 
-Document where the PNGs are saved.
+* The `-sd` or `--subjects_dir` argument sets the subjects_dir.
+    * This is the folder which contains the fsaverage folder.
+    * The default value is `$FREESURFER_HOME/subjects` or whatever has been set as the environmental variable either previously in the terminal, or in your `.bashrc` file.
+    * It can either be set here, or as an environmental variable by typing `export SUBJECTS_DIR=<insert_dirname>` in a bash shell.
 
-http://matplotlib.org/examples/color/colormaps_reference.html
+* The `-c` or `--cmap` argument sets the color map for the values.
+    * The default value is the `jet` color map.
+    * The example above uses the hsv color map (`-c hsv`)
+    * Examples of the matplotlib color maps can be found [here](http://matplotlib.org/examples/color/colormaps_reference.html)
+
+* `-u` or `--upper` and `-l` or `--lower` set the upper and lower boundaries for the color bar
+    * By default these values are calculated from the data
+    * In the example above the plots will use a maximum value of 50 (`-u 50`). All regions that have a higher value than 50 will be set to 50.
+
+* `--center` will center the color bar around 0, irregardless of the max and min of the data, or the given upper and lower bounds (see below).
+    * If the absolute value of the upper limit is larger than the absolute value of the lower limit the limits will be `-upper` to `+upper`. Otherwise they will be `-lower` to `lower`.
+    * If you would like to center the color bar around a different value simply set the appropriate upper and lower bounds (rather than using --center). For example, -u 10 -l 0 will center the color bar around 5.
+
+* `-s` or `--surface` sets which surface the values are shown on.
+    * Options are `pial`, `inflated` or `both`.
+    * The default is `both`.
+    * In the example above the plots will be made on the pial surface (`-s pial`).
+
+* `-t` or `--thresh` sets the threshold value, and all values strictly below this limit will be masked out
+    * Note that values that are equal to the threshold value will be included.
+    * The default threshold is -98. This is designed such that `-99` values in the `roi_file` will be marked as missing and no color plotted for these regions.
+    * You can change the threshold value to anything less than the maximum value.
+
+**Output**
+Five files will be created (ten if you've selected `both` for the surface option).
+
+They will all be contained in a folder called `PNGS` that will be created in the same directory as the `roi_file`.
+
+Four of the files will be named as `<roi_file_name>_<hemi>_<surface>_<view>.png`.
+
+For example:
+
+* degree_values_lh_pial_lateral.png
+* degree_values_lh_pial_medial.png
+* degree_values_rh_pial_lateral.png
+* degree_values_rh_pial_medial.png
+
+There will be an additional file named `<roi_file_name>_<surface>_combined.png`.
+
+For example:
+
+* degree_values_pial_combined.png
 
 ### Viewing the pictures you've made
 
-```gthumb *png```
+The command `gthumb` is a useful image viewer on unix systems (including the BCNI and HPC).
 
+eg: `gthumb degree_values_pial_combined.png`
