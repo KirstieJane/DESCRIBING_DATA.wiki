@@ -23,6 +23,14 @@ for example:
 
     export PATH="/home/kw401/DRIVERS/:$PATH"
 
+### Make sure you have the appropriate parcellation files
+
+You must have an fsaverage folder (for example `fsaverageSubP`) which contains:
+
+* The aparc names file: `parcellation/500.names.txt`
+
+* The left and right annotation files: `label/lh.500.aparc.annot` & `label/rh.500.aparc.annot`
+
 ### Plotting parcellation values for the NSPN (area=500) parcellation
 
 This uses the ```pysurfer_plot_500parcellation_surface_values.py``` command.
@@ -69,7 +77,7 @@ An example command may look something like this:
 
 Let's step through the different options:
 
-**Positional arguments**
+**Inputs (positional arguments)**
 
 A *positional argument* means that the command will not run without it, and that it has to be at the end of the optional arguments in the correct order (if there are more than 1).
 
@@ -115,6 +123,7 @@ A *positional argument* means that the command will not run without it, and that
     * You can change the threshold value to anything less than the maximum value.
 
 **Output**
+
 Five files will be created (ten if you've selected `both` for the surface option).
 
 They will all be contained in a folder called `PNGS` that will be created in the same directory as the `roi_file`.
