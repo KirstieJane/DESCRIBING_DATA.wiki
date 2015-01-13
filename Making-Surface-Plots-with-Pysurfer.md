@@ -71,9 +71,9 @@ Let's step through the different options:
 
 **Positional arguments**
 * The only positional argument is the `roi_file`.
-  In the example above this is called `degree_values.txt`.
-  The roi_file must contain must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
-  Note that a **positional argument** means you must have this file name come last.
+    In the example above this is called `degree_values.txt`.
+    The roi_file must contain must contain 308 values, one on each line and each corresponding to the 308 regions in the 500 parcellation. Do not put the names in this file, nor the index numbers, but do make sure not to mix them up!
+    Note that a **positional argument** means you must have this file name come last.
 
 * The first optional argument is `-h` or `--help`
 * The plots will use a maximum value of 50 (`-u 50`). All regions that have a higher value than 50 will be set to 50.
