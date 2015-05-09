@@ -9,6 +9,8 @@
 
 Please note - if you try to google how to install either VTK or mayavi you will end up in a world of pain! Anaconda will be your friend...I hope!
 
+If you did this a little while ago you might need to upgrade the modules with either ```conda update x``` or ```pip install --upgrade x`.
+
 ### Getting Kirstie's code
 
 Download the [latest release](https://github.com/HappyPenguin/DESCRIBING_DATA/releases) of the DESCRIBING_DATA repository.
