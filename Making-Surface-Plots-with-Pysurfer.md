@@ -33,6 +33,8 @@ You must have an fsaverage folder (for example `fsaverageSubP`) which contains:
 
 * The left and right annotation files: `label/lh.500.aparc.annot` & `label/rh.500.aparc.annot`
 
+The two directories `parcellation` and `label` must be inside the `fsaverageSubP` directory.
+
 ### Plotting parcellation values for the NSPN (area=500) parcellation
 
 This uses the ```pysurfer_plot_500parcellation_surface_values.py``` command.
